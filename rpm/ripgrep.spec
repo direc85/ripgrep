@@ -31,8 +31,6 @@ cp %SOURCE2 .cargo/
 
 %build
 
-export CARGO_NET_OFFLINE=true
-
 # https://git.sailfishos.org/mer-core/gecko-dev/blob/master/rpm/xulrunner-qt5.spec#L224
 # When cross-compiling under SB2 rust needs to know what arch to emit
 # when nothing is specified on the command line. That usually defaults
@@ -57,13 +55,6 @@ export CXXFLAGS_i686_unknown_linux_gnu=$CXXFLAGS
 
 export CFLAGS="-O2 -g -pipe -Wall -Wp,-D_FORTIFY_SOURCE=2 -fexceptions -fstack-protector --param=ssp-buffer-size=4 -Wformat -Wformat-security -fmessage-length=0"
 export CXXFLAGS=$CFLAGS
-# This avoids a malloc hang in sb2 gated calls to execvp/dup2/chdir
-# during fork/exec. It has no effect outside sb2 so doesn't hurt
-# native builds.
-export SB2_RUST_EXECVP_SHIM="/usr/bin/env LD_PRELOAD=/usr/lib/libsb2/libsb2.so.1 /usr/bin/env"
-export SB2_RUST_USE_REAL_EXECVP=Yes
-export SB2_RUST_USE_REAL_FN=Yes
-export SB2_RUST_NO_SPAWNVP=Yes
 
 %ifnarch %ix86
 export HOST_CC=host-cc
@@ -87,7 +78,8 @@ cargo build \
   -j 1 \
   --verbose \
   --release \
-  --features=pcre2
+  --features=pcre2 \
+  --target=$SB2_RUST_TARGET_TRIPLE
 
 %install
 
@@ -108,5 +100,5 @@ install -D target/$SB2_RUST_TARGET_TRIPLE/release/rg %{buildroot}%{_bindir}/rg
 
 %changelog
 
-* Sun Dec 22 2024 Matti Viljanen <matti.viljanen@kapsi.fi> - 14.0.0-1
+* Mon Sep 15 2025 Matti Viljanen <matti.viljanen@kapsi.fi> - 14.1.1-1
 - Initial Chum release

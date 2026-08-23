@@ -1,6 +1,6 @@
 Name:       ripgrep
 Summary:    Line-oriented search tool similar to The Silver Searcher, ack and grep
-Version:    14.1.1
+Version:    15.2.0
 Release:    1
 Group:      Application/System
 License:    MIT
@@ -99,6 +99,9 @@ install -D target/$SB2_RUST_TARGET_TRIPLE/release/rg %{buildroot}%{_bindir}/rg
 %{_bindir}/*
 
 %changelog
+
+* Sun Aug 23 2026 Matti Viljanen <matti.viljanen@kapsi.fi> - 15.2.0
+- Update to 15.2.0
 
 * Mon Sep 15 2025 Matti Viljanen <matti.viljanen@kapsi.fi> - 14.1.1-1
 - Initial Chum release

@@ -1,6 +1,6 @@
 Name:       ripgrep
 Summary:    Line-oriented search tool similar to The Silver Searcher, ack and grep
-Version:    15.2.0
+Version:    16.0.0
 Release:    1
 Group:      Application/System
 License:    MIT
@@ -8,9 +8,9 @@ URL:        https://github.com/direc85/ripgrep
 Source0:    %{name}-%{version}.tar.xz
 Source1:    vendor.tar.xz
 Source2:    config.toml
-BuildRequires:  rust
-BuildRequires:  cargo
-BuildRequires:  rust-std-static
+BuildRequires:  rust >= 1.96
+BuildRequires:  cargo >= 1.96
+BuildRequires:  rust-std-static >= 1.96
 BuildRequires:  curl
 
 %description
@@ -20,14 +20,6 @@ first class support on Windows, macOS and Linux.
 
 %prep
 %setup -q -n %{name}-%{version}/%{name}
-
-# vendor.tar.xz
-rm -f vendor
-tar xf %SOURCE1
-
-# .cargo/config.toml
-mkdir -p .cargo
-cp %SOURCE2 .cargo/
 
 %build
 
@@ -75,8 +67,9 @@ export CXX_aarch64_unknown_linux_gnu=aarch64-meego-linux-gnu-g++
 export AR_aarch64_unknown_linux_gnu=aarch64-meego-linux-gnu-ar
 
 cargo build \
-  -j 1 \
+  --jobs %{?jobs:%jobs}%{!?jobs:1} \
   --verbose \
+  --frozen \
   --release \
   --features=pcre2 \
   --target=$SB2_RUST_TARGET_TRIPLE
